@@ -1,15 +1,7 @@
-title: "DNA Sequence Contamination ANalyzer (DNASCAN)"
-author: "John Stephen Malamon, PhD"
-date: "May 16, 2025"
+## DNA Sequence Contamination ANalyzer (DNASCAN)
+## John Stephen Malamon, PhD
+## May 16, 2025
 
-
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  eval = FALSE,
-  collapse = TRUE,
-  comment = "#>"
-)
-```
 
 ## Introduction:
 
