@@ -9,7 +9,6 @@ Date: May 16, 2024
 * [Getting-Started](#Getting-Started)
 * [Demonstration 1](#Demonstration-1)
 * [Demonstration 2](#Demonstration-2)
-* [Benchmarking](#Benchmarking)
 
 ## Introduction:
 
@@ -32,7 +31,8 @@ A graphical illustration of this methodology and experimental design was provide
 
 I previously introduced DNAnamer, a novel stochastic modeling and N-gram frequency analysis framework designed for the supervised classification and identification of cross-species DNA sequences. Because DNAnamer was able to accurately (>99%) and reliably identify species-specific DNA segments as small as 40kb in length, I hypothesized that this framework would be ideal for developing an efficient and sensitive analysis toolkit for identifying biological DNA contaminants.The sources and downstream effects of biological DNA contamination are widespread and well-documented, presenting a host of challenges in the analysis of human and non-human DNA sequences. Bacterial contaminants have been noted to significantly affect a variety of human DNA studies, resulting in the miscalling of population variants and genotypes, false estimations of genetic variability, and the detection of thousands of spurious protein structures
 
-## Demonstration 1 - C.elegans and E. coli contamination
+## Demonstration 1
+### C.elegans and E. coli contamination
 
 We will calculate fifth-order N-grams to classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
 
@@ -143,6 +143,6 @@ o = beast(res.df$exp.val, season='none', ncpStat='pct90')
 print(o)
 plot(o, vars =c('y','s','scp','sorder','t','tcp','slpsgn'), interactive=FALSE, xlab="", cex.lab=1.3)
 ```
-
+## Demonstration 2
 
 
