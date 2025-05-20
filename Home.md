@@ -54,10 +54,7 @@ install.packages("githubinstall")
 library("githubinstall")
 
 # Finally! We can install "DNASCAN"
-#remotes::install_git("https://github.com/jmal0403/DNASCAN")
-# DNA Sequence Contamination Analysis 
-source("/Users/malamonj/DNA N-gram Classifier/CODE/N-gram_SEQ_CLASSIFIER_LIB.R")
-
+remotes::install_git("https://github.com/jmal0403/DNASCAN")
 ```
 
 ### Download Reference Genomes from NCBI
@@ -106,9 +103,9 @@ rf_model <- randomForest(class ~ ., data = final.df, ntree = 2000, mtry = 222, i
 ```
 # 5% purity and 500 iterations
 total.seq.c = 50000000		# 50Mb
-total.seq.e = 168000 	    # 168k
-seg.len.c = 100000			# 100k
-seg.len.e = 100000			# 100k
+total.seq.e = 168000 	        # 168k
+seg.len.c = 100000		# 100k
+seg.len.e = 100000		# 100k
 
 total.purity <- ((5 * seg.len.c * 5) / total.seq.c )* 100
 print(paste0("Purity: ", total.purity, "%"))
