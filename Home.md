@@ -1,6 +1,6 @@
-## DNA Sequence Contamination ANalyzer (DNASCAN)
-## John Stephen Malamon, PhD
-## May 16, 2025
+### DNA Sequence Contamination ANalyzer (DNASCAN)
+### John Stephen Malamon, PhD
+### May 16, 2025
 
 
 ## Introduction:
