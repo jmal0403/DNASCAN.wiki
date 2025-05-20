@@ -1,13 +1,7 @@
----
 title: "DNA Sequence Contamination ANalyzer (DNASCAN)"
 author: "John Stephen Malamon, PhD"
 date: "May 16, 2025"
-output: rmarkdown::html_vignette
-# vignette: >
-#   %\VignetteIndexEntry{DNASCAN}
-#   %\VignetteEngine{knitr::rmarkdown}
-#   %\VignetteEncoding{UTF-8}
----
+
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
