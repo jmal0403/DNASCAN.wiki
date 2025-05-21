@@ -35,11 +35,11 @@ A graphical illustration of this methodology and experimental design is provided
 ## Demonstration 1
 ### C.elegans and E. coli contamination
 
-We will calculate fifth-order N-grams to classify unknown DNA sequence fragments 100kb in length from two species (human and bat). 
+We will calculate fifth-order N-grams for both species.
 
 ### Getting Started
 
-To get started, install and load the DNASCAN R library. First, you'll need "devtools", "remotes", and "githubinstall" libraries.
+First, to get started, install and load the DNASCAN R library. First, you'll need "devtools", "remotes", and "githubinstall" libraries.
 
 ```
 # Install and Load "devtools"
