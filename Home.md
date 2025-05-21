@@ -28,7 +28,7 @@ A graphical illustration of this methodology and experimental design was provide
 ### Figure 1. Overview of DNAnamer methodology and experimental design. 
 <img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_01.png" width="100%" height="100%">
 
-</br>
+### DNAnamer
 I previously introduced DNAnamer, a novel stochastic modeling and N-gram frequency analysis framework designed for the supervised classification and identification of cross-species DNA sequences. Because DNAnamer was able to accurately (>99%) and reliably identify species-specific DNA segments as small as 40kb in length, I hypothesized that this framework would be ideal for developing an efficient and sensitive analysis toolkit for identifying biological DNA contaminants.The sources and downstream effects of biological DNA contamination are widespread and well-documented, presenting a host of challenges in the analysis of human and non-human DNA sequences. Bacterial contaminants have been noted to significantly affect a variety of human DNA studies, resulting in the miscalling of population variants and genotypes, false estimations of genetic variability, and the detection of thousands of spurious protein structures
 
 ## Demonstration 1
