@@ -19,7 +19,7 @@ Previously, I introduced DNAnamer, a generalized N-gram frequency analysis frame
 <font size="2.25">*Malamon JS. DNA N-gram analysis framework (DNAnamer): A generalized N-gram frequency analysis framework for the supervised classification of DNA sequences. Heliyon. 2024 Aug 24;10(17):e36914. doi: 10.1016/j.heliyon.2024.e36914. PMID: 39281454; PMCID: PMC11399624.*
 </font>
 
-In summary, DNASCAN is a fast and efficient algorithm designed for detecting biological contaminants within source DNA sequence. For consistency, reference (REF) will be used to refer to source DNA and mutant (MUT) will be used to refer to contaminated DNA. DNASCAN works off of minimal information (sequence only)  and provides extensibility, as its classifier is trained with real sequence data. Finally, DNASCAN leverages N-gram analysis and Bayesian change-point detection to provide excellent sensitivity, flexibility, and efficiency.       
+DNASCAN is a fast and efficient algorithm designed for detecting biological contaminants within source DNA sequence. For consistency, reference (REF) will be used to refer to source DNA and mutant (MUT) will be used to refer to contaminated DNA. DNASCAN works off of minimal information (sequence only)  and provides extensibility, as its classifier is trained with real sequence data. Finally, DNASCAN leverages N-gram analysis and Bayesian change-point detection to provide excellent sensitivity, flexibility, and efficiency.       
 
 ### DNAnamer
 I previously introduced DNAnamer, a novel stochastic modeling and N-gram frequency analysis framework designed for the supervised classification and identification of cross-species DNA sequences. Because DNAnamer was able to accurately (>99%) and reliably identify species-specific DNA segments as small as 40kb in length, I hypothesized that this framework would be ideal for developing an efficient and sensitive analysis toolkit for identifying biological DNA contaminants.The sources and downstream effects of biological DNA contamination are widespread and well-documented, presenting a host of challenges in the analysis of human and non-human DNA sequences. Bacterial contaminants have been noted to significantly affect a variety of human DNA studies, resulting in the miscalling of population variants and genotypes, false estimations of genetic variability, and the detection of thousands of spurious protein structures
@@ -121,7 +121,7 @@ e.coli.seq <- getSeqFromGenome("Escherichia coli", e.coli.genome, total.seq.e, s
 
 ### Spike in and calculate N-gram frequency tables
 ```
-# Spike in E. coli DNA into C. elegans
+# Spike-in E. coli DNA into C. elegans
 c.elegans.seq.mut.df <- runSpikeIn(c.elegans.seq, e.coli.seq, seg.len.c, seg.len.e)
 
 # Calcuate the N-gram frequencies of the mutated sequences
@@ -130,7 +130,6 @@ c.elegans.freq.mut.df <- getFreqDF(c.elegans.seq.mut.df, total.seq.c, seg.len.c,
 
 ### Run DNASCAN
 ```
-# Run DNASCAN 
 res.df <- runDNASCAN(c.elegans.freq.mut.df, rf_model)
 ```
 
@@ -141,7 +140,7 @@ o = beast(res.df$exp.val, season='none', ncpStat='pct90')
 print(o)
 plot(o, vars =c('y','s','scp','sorder','t','tcp','slpsgn'), interactive=FALSE, xlab="", cex.lab=1.3)
 ```
-### Figure 1. Demonstration 1 Results. 
+### Figure 2. Demonstration 1: Results
 <img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_02.png" width="100%" height="100%">
 
 
