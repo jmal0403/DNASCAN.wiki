@@ -21,15 +21,16 @@ Previously, I introduced DNAnamer, a generalized N-gram frequency analysis frame
 
 In summary, DNASCAN is a fast and efficient algorithm designed for detecting biological contaminants within source DNA sequence. For consistency, reference (REF) will be used to refer to source DNA and mutant (MUT) will be used to refer to contaminated DNA. DNASCAN works off of minimal information (sequence only)  and provides extensibility, as its classifier is trained with real sequence data. Finally, DNASCAN leverages N-gram analysis and Bayesian change-point detection to provide excellent sensitivity, flexibility, and efficiency.       
 
-## Overview:
-
-A graphical illustration of this methodology and experimental design was provided in **Figure 1**, where the left and middle panels describe the three primary analytical components, N-gram frequency analysis, supervised random forest classification, and Bayesian change-point detection. This study design consists of two main experiments. The first experiment was a proof of concept and was performed by randomly selecting and spiking-in E. coli. DNA segments at four impurity levels [0.5, 1, 2.5, and 5%] into the entire reference genome of C. elegans. These spiked-in fragment sizes of E. coli DNA ranged from 5kb to 80kb and were inserted into five randomly selected locations along the C. elegans genome. The second experiment used the human reference genome to more accurately gauge the accuracy and resolution of this methodology. Fifth-order N-gram analysis was used for all experiments
-
-### Figure 1. Overview of DNAnamer methodology and experimental design. 
-<img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_01.png" width="100%" height="100%">
-
 ### DNAnamer
 I previously introduced DNAnamer, a novel stochastic modeling and N-gram frequency analysis framework designed for the supervised classification and identification of cross-species DNA sequences. Because DNAnamer was able to accurately (>99%) and reliably identify species-specific DNA segments as small as 40kb in length, I hypothesized that this framework would be ideal for developing an efficient and sensitive analysis toolkit for identifying biological DNA contaminants.The sources and downstream effects of biological DNA contamination are widespread and well-documented, presenting a host of challenges in the analysis of human and non-human DNA sequences. Bacterial contaminants have been noted to significantly affect a variety of human DNA studies, resulting in the miscalling of population variants and genotypes, false estimations of genetic variability, and the detection of thousands of spurious protein structures
+
+## Overview:
+
+A graphical illustration of this methodology and experimental design is provided in **Figure 1**, where the left and middle panels describe the three primary analytical components, N-gram frequency analysis, supervised random forest classification, and Bayesian change-point detection. This study design consists of two main experiments. The first experiment was a proof of concept and was performed by randomly selecting and spiking-in E. coli. DNA segments at four impurity levels [0.5, 1, 2.5, and 5%] into the entire reference genome of C. elegans. These spiked-in fragment sizes of E. coli DNA ranged from 5kb to 80kb and were inserted into five randomly selected locations along the C. elegans genome. The second experiment used the human reference genome to more accurately gauge the accuracy and resolution of this methodology. Fifth-order N-gram analysis was used for all experiments
+
+### Figure 1. Overview of DNASCAN methodology and experimental design. 
+<img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_01.png" width="100%" height="100%">
+
 
 ## Demonstration 1
 ### C.elegans and E. coli contamination
