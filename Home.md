@@ -140,6 +140,10 @@ o = beast(res.df$exp.val, season='none', ncpStat='pct90')
 print(o)
 plot(o, vars =c('y','s','scp','sorder','t','tcp','slpsgn'), interactive=FALSE, xlab="", cex.lab=1.3)
 ```
+### Figure 1. Demonstration 1 Results. 
+<img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_02.png" width="100%" height="100%">
+
+
 ## Demonstration 2
 
 
