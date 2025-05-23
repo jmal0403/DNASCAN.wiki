@@ -210,7 +210,7 @@ human.seq <- getSeqFromGenome("Homo sapiens", human.genome, total.seq.h, seg.len
 e.coli.seq <- getSeqFromGenome("Escherichia coli", e.coli.genome, total.seq.b, seg.len.b) 
 
 #### Calculate N-gram frequency tables 
-```
+
 human.freq.df.og <- getFreqDF(human.seq, total.seq.h, seg.len.h, order, "H") 
 human.freq.df <- human.freq.df.og[,1:1360]
 
