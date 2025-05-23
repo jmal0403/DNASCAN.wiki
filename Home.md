@@ -194,11 +194,12 @@ rf_model.2 <- randomForest(class ~ ., data = final.df.2, ntree = 2000, mtry = 22
 ```
 
 ### Experiment 2
-#### 0.025% purity and 10000 iterations
+#### 0.1% purity and 5000 iterations
 ```
-total.seq.h = 50000000			        # 50M
-seg.len.h = 500				        # 2.5k
-seg.len.b = 500				        # 2.5k
+total.seq.h = 50000000			# 50M
+total.seq.b = 168733 			# 168733
+seg.len.h = 10000				# 50k
+seg.len.b = 10000				# 50k
 
 total.purity <- (( 5 * seg.len.b * 5) / total.seq.h ) * 100
 print(paste0("Impurity: ", total.purity, "%"))
@@ -233,3 +234,7 @@ for (j in 1:no.tests) {
          rel.bp.error[j] <- ( spike.in.loc- min(est.break.points)-2 )/ spike.in.loc
 }
 ```
+### Figure 3. Demonstration 2: Results
+<img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_03.png" width="100%" height="100%">
+
+
