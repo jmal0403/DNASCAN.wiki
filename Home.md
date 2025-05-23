@@ -145,5 +145,91 @@ plot(o, vars =c('y','s','scp','sorder','t','tcp','slpsgn'), interactive=FALSE, x
 
 
 ## Demonstration 2
+### Human genome and E. coli contamination
 
+#### Load the genomes of interest
+#### Human and E. coli
+```
+# human
+#human.genome <- loadRefGenome("Homo sapiens")
+#save(human.genome, file="human.genome.RData")
 
+# E. coli
+e.coli.genome <- loadRefGenome("Escherichia coli")
+```
+
+### Pull sequence data.frames from entire reference genomes
+#### Set N-gram order to 5
+```
+order=5
+# sum(width(human.genome)) =  3,298,430,636 bp
+# sum(width(e.coli.genome)) = 168,733 bp
+total.seq.h = 1000000000		# 1B
+total.seq.b = 168733 			# 168733
+
+human.seq.df=NULL
+e.coli.seq.df=NULL
+# Pull sequence from reference genomes 
+human.seq.df <- getSeqFromGenome("Homo sapiens", human.genome, total.seq.h, total.seq.h) 
+e.coli.seq.df <- getSeqFromGenome("Escherichia coli", e.coli.genome, total.seq.b, total.seq.b) 
+```
+
+### Calculate N-gram frequency tables and construct test-frequency matrix
+```
+# Calculate N-gram frequency tables 
+human.freq.df <- getFreqDF(human.seq.df, total.seq.c, total.seq.c, order, "H") 
+e.coli.freq.df <- getFreqDF(e.coli.seq.df, total.seq.e, total.seq.e, order, "E") 
+```
+
+#### Train the RF model
+```
+# Train model
+final.df.2 = NULL
+final.df.2 <-bind_rows(human.freq.df, e.coli.freq.df)
+final.df.2$class <- as.factor(final.df.2$class)
+#save(final.df.2, file="final.df.2.RData")
+
+# Random Forest
+rf_model.2 <- randomForest(class ~ ., data = final.df.2, ntree = 2000, mtry = 222, importance = TRUE)
+```
+
+### Experiment 2
+#### 0.025% purity and 10000 iterations
+```
+total.seq.h = 50000000			        # 50M
+seg.len.h = 500				        # 2.5k
+seg.len.b = 500				        # 2.5k
+
+total.purity <- (( 5 * seg.len.b * 5) / total.seq.h ) * 100
+print(paste0("Impurity: ", total.purity, "%"))
+print(paste0("Iterations: ", total.seq.h/seg.len.h))
+
+human.seq <- getSeqFromGenome("Homo sapiens", human.genome, total.seq.h, seg.len.h) 
+e.coli.seq <- getSeqFromGenome("Escherichia coli", e.coli.genome, total.seq.b, seg.len.b) 
+
+#### Calculate N-gram frequency tables 
+```
+human.freq.df.og <- getFreqDF(human.seq, total.seq.h, seg.len.h, order, "H") 
+human.freq.df <- human.freq.df.og[,1:1360]
+```
+
+#### 200 randomly selected bootraps
+```
+no.tests=200
+post.prob <- 0.5
+for (j in 1:no.tests) {
+         human.seq.df=NULL
+         est.purity=NULL
+         est.break.points=NULL
+         # Spike in
+         human.seq.mut.df <- runSpikeIn(5, human.seq, e.coli.seq, seg.len.h, seg.len.b)
+         # Calculate N-gram frequency tables for MUT seq
+         final.mut.df <- modelMutation(spike.in.loc, human.seq.mut.df,  human.freq.df)
+         res.df <- runDNASCAN(final.mut.df, rf_model.2)
+         total.segs <- as.numeric(table(res.df$prob< post.prob)[2])
+         impurity = total.segs * seg.len.b  / total.seq.h * 100
+         final.impurity <- c(final.impurity, impurity)
+         est.break.points <- res.df[res.df$prob< post.prob,]$x
+         rel.bp.error[j] <- ( spike.in.loc- min(est.break.points)-2 )/ spike.in.loc
+}
+```
