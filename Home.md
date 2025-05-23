@@ -213,10 +213,8 @@ e.coli.seq <- getSeqFromGenome("Escherichia coli", e.coli.genome, total.seq.b, s
 ```
 human.freq.df.og <- getFreqDF(human.seq, total.seq.h, seg.len.h, order, "H") 
 human.freq.df <- human.freq.df.og[,1:1360]
-```
 
 #### 200 randomly selected bootraps
-```
 no.tests=200
 post.prob <- 0.5
 for (j in 1:no.tests) {
