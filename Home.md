@@ -239,5 +239,5 @@ for (j in 1:no.tests) {
 ### Figure 3. Demonstration 2: Results
 <img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_03.png" width="100%" height="100%">
 
-# Conclusions
+## Conclusions:
 To establish theoretical feasibility, a number of fundamental assumptions and hypotheses have been addressed. Specifically, it has been demonstrated that relatively small training sets of bacterial DNA sequences can be efficiently leveraged to optimize the detection of biological sequence contaminants across a wide range of organisms of varying taxonomic distances, offering flexibility and extensibility to this approach. It is important to note that the E. coli reference genome totals just over 186kb in length. Because N-gram analysis offers a rich variable space by providing a numerical representation of natural sequence structures and complex syntax patterns encoded in DNA, it is ideal for the identification of cross-species DNA artifacts. Further, Bayesian change-point detection complements this probabilistic classification methodology and offers precise and reliable breakpoint detection and accuracy at relatively low contamination rates.
