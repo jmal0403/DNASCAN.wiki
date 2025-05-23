@@ -182,7 +182,7 @@ human.freq.df <- getFreqDF(human.seq.df, total.seq.c, total.seq.c, order, "H")
 e.coli.freq.df <- getFreqDF(e.coli.seq.df, total.seq.e, total.seq.e, order, "E") 
 ```
 
-#### Train the RF model
+### Train the RF model
 ```
 # Train model
 final.df.2 = NULL
