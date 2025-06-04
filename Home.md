@@ -57,6 +57,9 @@ library("githubinstall")
 
 # Finally! We can install "DNASCAN"
 remotes::install_git("https://github.com/jmal0403/DNASCAN")
+
+# Load package
+library(DNASCAN)
 ```
 
 ### Download Reference Genomes from NCBI
