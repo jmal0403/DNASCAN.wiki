@@ -67,9 +67,9 @@ Next, we need to download the reference genomes for both species.
 ``` 
 # Load the genomes of interest
 # Caenorhabditis elegans
-c.elegans.genome <- loadRefGenome("Caenorhabditis elegans")
+c.elegans.genome <- DNASCAN::loadRefGenome("Caenorhabditis elegans")
 # E. coli
-e.coli.genome <- loadRefGenome("Escherichia coli")
+e.coli.genome <- DNASCAN::loadRefGenome("Escherichia coli")
 ```
 
 ### Pull sequence data.frames from entire reference genomes
