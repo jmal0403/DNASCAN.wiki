@@ -1,7 +1,7 @@
 # _DNA Sequence Contamination ANalyzer (DNASCAN)_
 Author: John Stephen Malamon, PhD
 <br>
-Date: May 16, 2024 
+Date: October 7, 2024 
 
 # Table of contents
 * [Introduction](#Introduction)
@@ -31,7 +31,7 @@ A graphical illustration of this methodology and experimental design is provided
 
 ### Figure 1. Overview of DNASCAN methodology and experimental design. 
 <img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_01.png" width="100%" height="100%">
-
+[[https://github.com/jmal0403/DNASCAN/blob/master/main/Figure_01.png|alt=Fig.1]]
 
 ## Demonstration 1
 ### C.elegans and E. coli contamination
