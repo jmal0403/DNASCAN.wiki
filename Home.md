@@ -30,8 +30,9 @@ DNASCAN is a fast and efficient algorithm designed for detecting biological cont
 A graphical illustration of this methodology and experimental design is provided in **Figure 1**, where the left and middle panels describe the three primary analytical components, N-gram frequency analysis, supervised random forest classification, and Bayesian change-point detection. This study design consists of two main experiments. The first experiment was a proof of concept and was performed by randomly selecting and spiking-in E. coli. DNA segments at four impurity levels [0.5, 1, 2.5, and 5%] into the entire reference genome of C. elegans. These spiked-in fragment sizes of E. coli DNA ranged from 5kb to 80kb and were inserted into five randomly selected locations along the C. elegans genome. The second experiment used the human reference genome to more accurately gauge the accuracy and resolution of this methodology. Fifth-order N-gram analysis was used for all experiments
 
 ### Figure 1. Overview of DNASCAN methodology and experimental design. 
-<img src="https://github.com/jmal0403/DNASCAN/blob/main/Figure_01.png" width="100%" height="100%">
-[[https://github.com/jmal0403/DNASCAN/blob/master/main/Figure_01.png|alt=Fig.1]]
+<img src="https://github.com/jmal0403/DNASCAN/blob/main/vignettes/Figure_01.png" width="100%" height="100%">
+
+
 
 ## Demonstration 1
 ### C.elegans and E. coli contamination
